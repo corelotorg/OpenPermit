@@ -37,8 +37,8 @@ OpenPermit is an **open-source data layer and toolkit** that modernises construc
 ```bash
 git clone (link removed)
 cd OpenPermit
-pip install -r requirements-dev.txt
-pytest                                 # run unit tests
+npm install                             # install JS dependencies
+npm test                                # run unit tests
 python scripts/niem6_build_schemas.py  # generate NIEM-6.0 JSON Schemas
 python workflow/validate_workflow.py   # sample workflow validation
 ```
