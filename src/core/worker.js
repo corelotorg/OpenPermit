@@ -145,3 +145,6 @@ self.addEventListener('message', async event => {
   }
 });
 
+// Notify that the worker setup is complete
+self.postMessage({ type: 'ready' });
+
