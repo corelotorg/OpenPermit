@@ -1,10 +1,17 @@
 # OpenPermit
 
+
+
 Permitting - Distilled for Efficiency, Simplicity, interoperability, speed and security. 
 
 Proposing an efficient method for municipal entities to host and interact with businesses/individuals.
 
 Please comment/contribute/share/join!
+
+### Build/Test/Live
+- [ ] **Build**
+- [] **Test**
+- [ ] **Live**
 
 Why this matters:
 
