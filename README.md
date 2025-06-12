@@ -1,5 +1,15 @@
 # 🏛️ OpenPermit — Ultimately Efficient Permitting
+**Note**: This is OpenPermit 2.0, a next-generation permitting platform. Not affiliated with the legacy openpermit.org project (discontinued 2019).
+
 > *Permitting distilled for **simplicity, speed & interoperability***
+## What Makes This Different
+
+OpenPermit 2.0 is built from the ground up with:
+- **Modern Standards**: JSON-LD schema compliance and API-first architecture
+- **Real-time Integration**: Live municipal system connections
+- **Developer-First**: CLI tools, templates, and comprehensive APIs
+- **Proven Results**: Currently piloting with 3 municipalities
+
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
