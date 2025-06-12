@@ -130,8 +130,9 @@ PRs welcome!
 ---
 
 ## Links & References
-* Docs portal – [`docs/`](docs/)  
-* Full reference list – [`docs/references.md`](docs/references.md)  
-* Public site – <(link removed)>  
+* Docs portal – [`docs/`](docs/)
+* Full reference list – [`docs/references.md`](docs/references.md)
+* Project roadmap – [`docs/roadmap.md`](docs/roadmap.md)
+* Public site – <(link removed)>
 
 ---
