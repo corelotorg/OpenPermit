@@ -1,13 +1,23 @@
 {
-  "id": "./",
+  "id": "https://openpermit.dev/",
   "name": "OpenPermit",
   "standard": "Open Regulatory Infrastructure",
   "version": "0.1.0-draft",
   "status": "public-working-draft",
-  "canonical_public_corpus": "./",
-  "vanity_domain_status": {
-    "openpermit.io": "dns-cutover-pending",
-    "openpermit.dev": "redirect-pending"
+  "site_hosting": {
+    "status": "release-prepared",
+    "note": "Public-site routes are built from site/routes.json; domain cutover and deployment require separate receipts.",
+    "route_manifest": "site/routes.json"
+  },
+  "domains": {
+    "openpermit.io": {
+      "role": "project",
+      "status": "pending"
+    },
+    "openpermit.dev": {
+      "role": "developers-spec-benchmark; schema $id host",
+      "status": "pending"
+    }
   },
   "canonical_repository": "the OpenPermit repository",
   "published_branch": "test",
@@ -25,8 +35,11 @@
     "profiles/federal/hud-home-construction-best-practices-2026.json",
     "profiles/federal/regulatory-inventory-2025.json"
   ],
-  "jurisdiction_inventories": [
-    "profiles/jurisdictions/us/va/fredericksburg/residential-new-construction-2026.json"
+  "project_target_profiles": [
+    "profiles/project/ori-sf-review-target-24h-2026.json"
+  ],
+  "example_jurisdiction_inventories": [
+    "profiles/examples/example-city/residential-new-construction-example.json"
   ],
   "conformance": {
     "repository": "conformance",
@@ -71,5 +84,24 @@
     "authority-preserving",
     "runnable"
   ],
-  "legal_boundary": "Guidance-profile alignment and model/validator output are not determinations of legal compliance, local legal obligation, professional authority, regulatory approval, or government endorsement."
+  "legal_boundary": "Guidance-profile alignment and model/validator output are not determinations of legal compliance, local legal obligation, professional authority, regulatory approval, or government endorsement.",
+  "scope": "Detached single-family new homes; 2021 IRC base with the 2021 Virginia Residential Code as the first override layer.",
+  "guardrails": [
+    "A machine check is never approval.",
+    "Unknown is not fail.",
+    "Building-code text is cited and linked, never reproduced.",
+    "Guidance is not law."
+  ],
+  "licenses": {
+    "code": "Apache-2.0",
+    "prose": "CC-BY-SA-4.0 (files previously dedicated CC0 stay CC0)",
+    "schemas_vocab_data_fixtures": "CC0-1.0",
+    "map": "LICENSE-SPEC.md"
+  },
+  "governance_boundary": "docs/GOVERNANCE-BOUNDARY.md",
+  "model_verification": {
+    "name": "OpenPermit Model Verification",
+    "status": "research-and-reference-assemblies",
+    "route": "model-verification/"
+  }
 }
