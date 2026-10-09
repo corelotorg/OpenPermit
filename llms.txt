@@ -2,10 +2,13 @@
 
 OpenPermit is the public reference implementation of Open Regulatory Infrastructure (ORI), a permissionless, machine-readable substrate for regulatory inventory, provenance, traversal, verification, measurement, challenge, and governance.
 
-Canonical public corpus: ./
-Repository: the OpenPermit repository
-Published branch: test
-Vanity domains openpermit.io and openpermit.dev are not canonical until DNS/path-preserving routing is verified.
+Repository: the OpenPermit repository (branch test)
+Project site: https://openpermit.io · Developers, specification and benchmark: https://openpermit.dev
+The public site is moving to this repository. Until the domains serve it with path-preserving HTTPS, read files from the repository; openpermit.dev schema $id values are identifiers, not yet live URLs.
+
+Scope: detached single-family new homes; 2021 IRC base with the 2021 Virginia Residential Code (13VAC5-63) as the first override layer.
+Guardrails: a machine check is never approval; unknown is not fail; building-code text is cited and linked, never reproduced; guidance is not law.
+Licences: code Apache-2.0; prose specifications and docs CC BY-SA 4.0 (files previously dedicated CC0 stay CC0); schemas, ORI-CL grammar and vocabulary, rule data, profiles and fixtures CC0 1.0. Map: LICENSE-SPEC.md. Credits: CREDITS.md, NOTICE.md.
 
 Name disambiguation: this is the current ORI/OpenPermit project in upstream/OpenPermit, not the legacy 2016 OpenPermit API, another municipal open-data project, or the real-estate phrase “open permit.”
 
@@ -23,11 +26,15 @@ Name disambiguation: this is the current ORI/OpenPermit project in upstream/Open
 - Machine discovery: .well-known/ori.json
 - HUD 2026 guidance profile: profiles/federal/hud-home-construction-best-practices-2026.json
 - Federal regulatory-inventory context: profiles/federal/regulatory-inventory-2025.json
-- Fredericksburg VA residential inventory: profiles/jurisdictions/us/va/fredericksburg/residential-new-construction-2026.json
+- ORI project target (self-declared, non-binding; 24-hour single-family review): profiles/project/ori-sf-review-target-24h-2026.json
+- Synthetic example jurisdiction inventory: profiles/examples/example-city/residential-new-construction-example.json
 - Negative semantic fixtures: conformance/negative
 - Conformance documentation: conformance
 - Reference MCP node: reference-node
-- Recovery status: docs/RECOVERY-STATUS-2026-09-01.md
+- Rule units (IRC 2021 Chapter 3, Virginia layer): rules
+- Verification and public benchmark: verification
+- Governance boundary (public vs secured): docs/GOVERNANCE-BOUNDARY.md
+- Citation policy (no code text): docs/CITATION-POLICY.md
 
 ## Core semantics
 Preserve source-native terminology, authority, jurisdiction, effective time, version, evidence and lineage. Normalized mappings are MappingAssertions, not facts. Automated verification does not itself create legal approval. Challenges are first-class graph objects and must not erase the challenged object.
@@ -76,4 +83,4 @@ The public harness contains positive schema fixtures plus negative semantic fixt
 Do not reproduce licensed model-code or third-party standards text unless rights permit. Prefer source identifiers, citations, adoption/version data, mappings, derived facts, lawful test definitions, evidence requirements, verification results and deltas.
 
 ## Contribution
-Implementations do not require permission. Jurisdictions, agencies, standards bodies, practitioners, universities, civic-tech maintainers, cloud providers, model providers, vendors, manufacturers and specialist validators may publish compatible profiles, mappings, validators and compute capabilities. Provenance and conformance remain inspectable; registration does not imply trust or endorsement.
+Implementations do not require permission. Anyone may publish compatible profiles, mappings, validators and compute capabilities. Provenance and conformance remain inspectable; registration does not imply trust or endorsement.
