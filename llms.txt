@@ -24,6 +24,7 @@ Name disambiguation: this is the current ORI/OpenPermit project in upstream/Open
 - Evidence/geo-attestation: spec/evidence-attestation-0.1-draft.md
 - Capability/compute registry: spec/capability-registry-0.1-draft.md
 - Review comment record (draft): spec/review-comment-0.2-draft.md
+- Status and statutory clock record (draft): spec/status-clock-0.1-draft.md
 - Machine discovery: .well-known/ori.json
 - HUD 2026 guidance profile: profiles/federal/hud-home-construction-best-practices-2026.json
 - Federal regulatory-inventory context: profiles/federal/regulatory-inventory-2025.json
