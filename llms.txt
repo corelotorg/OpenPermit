@@ -26,6 +26,10 @@ Name disambiguation: this is the current ORI/OpenPermit project in upstream/Open
 - Review comment record (draft): spec/review-comment-0.2-draft.md
 - Status and statutory clock record (draft): spec/status-clock-0.1-draft.md
 - Pre-reviewed design record (draft): spec/pre-reviewed-design-0.1-draft.md
+- Transmission envelope record (draft): spec/transmission-envelope-0.1-draft.md
+- Completeness report record (draft): spec/completeness-report-0.1-draft.md
+- Limited change record (draft): spec/limited-change-record-0.1-draft.md
+- Decision record (draft): spec/decision-record-0.1-draft.md
 - Machine discovery: .well-known/ori.json
 - HUD 2026 guidance profile: profiles/federal/hud-home-construction-best-practices-2026.json
 - Federal regulatory-inventory context: profiles/federal/regulatory-inventory-2025.json
