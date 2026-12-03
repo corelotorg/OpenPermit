@@ -40,6 +40,9 @@ name: pipeline
 #     the default checkout leaves the job's token in .git/config where any of them
 #     can read it. `contents: read` bounds the damage; not writing it down at all
 #     bounds it better, and costs nothing.
+#   - semgrep BLOCKS here (the hub's `semgrep-blocking: true`), and vuln-scan runs
+#     upstream trivy fs, vuln scanner only, every severity, in place of the hub's
+#     profile-judged trivy-fs (J 2026-12-03, SCN-15).
 # Anything ELSE that differs is drift. Record new divergences here or fix them.
 #
 # The executable ORI conformance and reference-node tests are ori-conformance.yml.
@@ -183,9 +186,9 @@ jobs:
           tar -xzO -f "$TGZ" actionlint > "$BIN"; rm -f "$TGZ"; chmod +x "$BIN"
           "$BIN" -color
 
-  # ADVISORY. Was absent entirely before this file. Version-pinned: an unpinned
-  # install means a different SAST engine can arrive on any run, so a clean
-  # baseline today says nothing about tomorrow's.
+  # BLOCKING (J 2026-12-03: findings are fixed, never waived). Version-pinned: an
+  # unpinned install means a different SAST engine can arrive on any run, so a
+  # clean baseline today says nothing about tomorrow's.
   sast:
     if: github.event.action != 'closed' && !github.event.pull_request.draft
     name: SAST (semgrep)
@@ -206,5 +209,39 @@ jobs:
           "${RUNNER_TEMP}/sg/bin/python" -m pip install --quiet --disable-pip-version-check "semgrep==${SEMGREP_VERSION}"
       - name: Scan
         run: |
-          "${RUNNER_TEMP}/sg/bin/semgrep" scan --config p/default --config p/secrets --error --quiet \
-            || echo "::warning::semgrep findings (advisory) — review, then make this blocking once the baseline is clean"
+          "${RUNNER_TEMP}/sg/bin/semgrep" scan --config p/default --config p/secrets --error --quiet
+
+  # BLOCKING vulnerability scan of the tree, inline for the same reason as the rest
+  # of this file: the hub's security-scan.yml (trivy-fs) is private. Every severity
+  # blocks, unfixed advisories included, and there is no ignore file: a finding is
+  # fixed (J 2026-12-03). Upstream trivy, not the hub's corelot rebuild, because
+  # that rebuild ships only in the self-hosted runner image this repo must not use.
+  # The tarball sha256 is pinned here, as for gitleaks and actionlint.
+  vuln-scan:
+    if: github.event.action != 'closed' && !github.event.pull_request.draft
+    name: Vulnerability scan (trivy fs)
+    runs-on: ubuntu-latest # hosted-by-design: public repo; fork PRs must not run on the cluster pools
+    timeout-minutes: 15
+    env:
+      TRIVY_VERSION: "0.76.2"
+      TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install trivy
+        run: |
+          set -e
+          TGZ="${RUNNER_TEMP}/trivy.tgz"; BIN="${RUNNER_TEMP}/trivy"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 20 --max-time 180 \
+            -o "$TGZ" "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  ${TGZ}" | sha256sum -c - \
+            || { echo "::error::trivy ${TRIVY_VERSION} checksum MISMATCH — refusing to execute the download."; exit 1; }
+          tar -xzO -f "$TGZ" trivy > "$BIN"; rm -f "$TGZ"; chmod +x "$BIN"
+          "$BIN" --version >/dev/null 2>&1 \
+            || { echo "::error::trivy failed to INSTALL or execute — this is not a scan result."; exit 1; }
+      - name: Scan
+        run: |
+          "${RUNNER_TEMP}/trivy" fs --scanners vuln --exit-code 1 \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --ignore-unfixed=false \
+            --no-progress .
